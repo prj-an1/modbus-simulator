@@ -1,0 +1,66 @@
+csv_file = "data/tank_sampling_simple.csv"
+update_interval = "1s"
+
+[server]
+listen_address = ":1511"
+
+# state_code: 0=INIT,1=IDLE,2=RECIRCULATE,3=FLUSH_DI,4=PREPURGE_BATH,5=STABILIZE,6=MEASURE,7=POST_ACTION,8=FAULT,9=SERVICE
+
+[[registers]]
+type = "holding"
+address = 1
+csv_column = "state_code"
+data_type = "int16"
+
+[[registers]]
+type = "holding"
+address = 2
+csv_column = "cycle_id"
+data_type = "int16"
+
+[[registers]]
+type = "holding"
+address = 3
+csv_column = "seconds_in_state"
+data_type = "int16"
+
+[[registers]]
+type = "holding"
+address = 4
+csv_column = "sample_quality"
+data_type = "int16"
+
+[[registers]]
+type = "coil"
+address = 0
+csv_column = "pump_running"
+
+[[registers]]
+type = "coil"
+address = 1
+csv_column = "valve_to_tank"
+
+[[registers]]
+type = "coil"
+address = 2
+csv_column = "valve_flush_di"
+
+[[registers]]
+type = "coil"
+address = 3
+csv_column = "valve_to_drain"
+
+[[registers]]
+type = "coil"
+address = 4
+csv_column = "valve_to_return"
+
+[[registers]]
+type = "discrete"
+address = 0
+csv_column = "level_low"
+
+[[registers]]
+type = "discrete"
+address = 1
+csv_column = "flow_low"

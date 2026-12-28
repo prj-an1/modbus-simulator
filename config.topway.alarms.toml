@@ -2,7 +2,7 @@ csv_file = "data/topway_dashboard_alarms.csv"
 update_interval = "2s"
 
 [server]
-listen_address = ":1502"
+listen_address = "0.0.0.0:1502"
 
 # ---------------------------------------------------------------------------
 # Pre-degreasing tank
